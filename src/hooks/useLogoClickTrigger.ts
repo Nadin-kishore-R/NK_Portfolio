@@ -12,9 +12,9 @@ export function useLogoClickTrigger(onTriggered: () => void) {
 
   const handleClick = useCallback(() => {
     const now = Date.now();
-    // Keep only clicks within the last 3 seconds
+    // Keep only clicks within the last 4 seconds
     clickTimestamps.current = clickTimestamps.current.filter(
-      (t) => now - t < 3000
+      (t) => now - t < 4000
     );
     clickTimestamps.current.push(now);
 

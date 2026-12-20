@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 interface ChipProps {
   label: string;
@@ -9,33 +8,34 @@ interface ChipProps {
 }
 
 const colorStyles: Record<string, string> = {
-  ocean: 'bg-ocean-100/70 text-ocean-800 border-ocean-300/50',
-  seafoam: 'bg-seafoam-100/70 text-seafoam-800 border-seafoam-300/50',
-  sand: 'bg-sand-100/70 text-sand-700 border-sand-300/50',
-  default: 'bg-white/40 text-ocean-800 border-white/50',
+  ocean:
+    'bg-emerald-50/90 text-emerald-950 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700/60',
+  seafoam:
+    'bg-teal-50/90 text-teal-950 border-teal-300 hover:bg-teal-100 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-700/60',
+  sand:
+    'bg-sky-50/90 text-sky-950 border-sky-300 hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-700/60',
+  default:
+    'bg-slate-50/90 text-slate-900 border-slate-300 hover:bg-slate-100 dark:bg-slate-800/80 dark:text-slate-100 dark:border-slate-600',
 };
 
-export function Chip({ label, color = 'default', onRemove, index = 0 }: ChipProps) {
+export function Chip({ label, color = 'default', onRemove }: ChipProps) {
   return (
-    <motion.span
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: index * 0.04, type: 'spring', stiffness: 300, damping: 20 }}
+    <span
       className={[
-        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium border backdrop-blur-sm transition-all duration-200 hover:scale-105',
-        colorStyles[color],
+        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold border shadow-xs transition-transform duration-150 hover:-translate-y-0.5 select-none',
+        colorStyles[color] ?? colorStyles.default,
       ].join(' ')}
     >
       {label}
       {onRemove && (
         <button
           onClick={onRemove}
-          className="ml-1 text-current opacity-60 hover:opacity-100 transition-opacity leading-none"
+          className="ml-1 text-current opacity-60 hover:opacity-100 transition-opacity leading-none text-base font-bold"
           aria-label={`Remove ${label}`}
         >
           ×
         </button>
       )}
-    </motion.span>
+    </span>
   );
 }

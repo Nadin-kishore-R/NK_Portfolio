@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePreload } from '../hooks/usePreload';
 import { useContentStore, useLoadStore } from '../store';
@@ -37,17 +37,17 @@ export function LoadingScreen() {
           exit={{ opacity: 0, scale: 1.04 }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center"
-          style={{ background: 'linear-gradient(135deg, #0c4a6e 0%, #0e7490 40%, #0f766e 100%)' }}
+          style={{ background: '#000000' }}
         >
           {/* Soft blurred bg hint */}
           {bgUrl && (
             <div
-              className="absolute inset-0 opacity-15"
+              className="absolute inset-0 opacity-10"
               style={{
                 backgroundImage: `url(${bgUrl})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                filter: 'blur(20px)',
+                filter: 'blur(30px)',
               }}
             />
           )}
@@ -73,26 +73,37 @@ export function LoadingScreen() {
                     width: '100%',
                     height: '100%',
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #0c4a6e, #0e7490)',
+                    background: '#000000',
                   }}
                 />
               </motion.div>
 
-              {/* Inner pulsing glow */}
+              {/* Inner pulsing glow — z-index 0, behind the logo */}
               <motion.div
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
                 transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute inset-3 rounded-full"
                 style={{
                   background: 'radial-gradient(circle, rgba(56,189,248,0.4), transparent 70%)',
+                  zIndex: 0,
                 }}
               />
 
-              {/* Logo content — custom image or NK initials */}
-              <div className="relative z-10 w-20 h-20 rounded-full overflow-hidden flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg, #075985, #0e7490)' }}>
+              {/* Logo content — z-index 1, always above the glow blur */}
+              <div className="absolute z-10 w-20 h-20 rounded-full overflow-hidden flex items-center justify-center"
+                style={{ background: logoConfig.imageUrl ? 'transparent' : '#111111' }}>
                 {logoConfig.imageUrl ? (
-                  <img src={logoConfig.imageUrl} alt="NK Logo" className="w-full h-full object-cover" />
+                  <img
+                    src={logoConfig.imageUrl}
+                    alt="NK Logo"
+                    className="w-full h-full"
+                    style={{
+                      objectFit: 'cover',
+                      borderRadius: '50%',
+                      imageRendering: 'auto',
+                      filter: 'none',
+                    }}
+                  />
                 ) : (
                   <span
                     className="font-display font-bold text-white text-3xl select-none"

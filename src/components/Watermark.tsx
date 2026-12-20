@@ -1,8 +1,9 @@
 import React from 'react';
 
 /**
- * Watermark — large "NK" fixed at the exact center of the viewport.
- * position: fixed, non-interactive, non-selectable, low opacity.
+ * Watermark — large stylised "NK" fixed at the exact center of the viewport.
+ * position: fixed, non-interactive, non-selectable, low-but-visible opacity.
+ * Uses a decorative serif/display style with gradient fill for premium look.
  */
 export function Watermark() {
   return (
@@ -12,14 +13,23 @@ export function Watermark() {
       style={{ userSelect: 'none' }}
     >
       <span
-        className="font-display font-black text-ocean-900 no-select"
+        className="no-select"
         style={{
-          fontSize: 'clamp(160px, 30vw, 320px)',
-          opacity: 0.055,
-          letterSpacing: '-0.02em',
+          fontSize: 'clamp(180px, 32vw, 360px)',
+          opacity: 0.09,
+          letterSpacing: '-0.04em',
           lineHeight: 1,
-          fontFamily: 'Outfit, sans-serif',
+          fontFamily: '"Outfit", "Georgia", serif',
+          fontWeight: 900,
+          fontStyle: 'italic',
           pointerEvents: 'none',
+          background: 'linear-gradient(135deg, #0ea5e9 0%, #14b8a6 50%, #38bdf8 100%)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
+          filter: 'blur(0.5px)',
+          textShadow: 'none',
+          transform: 'rotate(-8deg)',
         }}
       >
         NK

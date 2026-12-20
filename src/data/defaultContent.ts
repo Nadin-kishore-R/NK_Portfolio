@@ -7,16 +7,15 @@ import type { PortfolioContent } from '../types/content';
 // This file is also the fallback when localStorage has no content.
 // ============================================================
 
-const SEASHORE_BG =
-  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80&auto=format&fit=crop';
+const MOUNTAINS_BG = '/mountains_bg.jpg';
 
 export const defaultContent: PortfolioContent = {
   profile: {
-    name: 'Nadin K',
+    name: 'Nadin Kishore R',
     degree: 'Bachelor of Computer Applications (BCA)',
     introText:
-      "Hi, I'm Nadin — a passionate developer and lifelong learner who loves turning ideas into clean, thoughtful digital experiences. I bring curiosity, creativity, and a commitment to quality to every project I work on. When I'm not coding, you'll find me exploring new technologies, sketching UI concepts, or enjoying a good walk by the sea.",
-    profileImageUrl: null,
+      "Hi, I'm Nadin — a passionate developer and lifelong learner who loves turning ideas into clean, thoughtful digital experiences. I bring curiosity, creativity, and a commitment to quality to every project I work on. When I'm not coding, you'll find me exploring new technologies, sketching UI concepts, or enjoying a peaceful walk in nature.",
+    profileImageUrl: '/profile_pose.jpg',
     profileCutoutUrl: null,
   },
 
@@ -83,28 +82,67 @@ export const defaultContent: PortfolioContent = {
   certifications: [
     {
       id: 'cert-1',
-      title: 'Responsive Web Design',
+      category: 'achievements',
+      title: 'I Prize – Project Presentation (Hardware) | AVANZARE V19.0',
       description:
-        'freeCodeCamp — 300 hours of project-based training covering HTML5, CSS3, Flexbox, Grid, and accessibility best practices.',
+        'Secured I Prize in the Project Presentation – Hardware category. Participated as a member of the project team. Contributed ideas and technical execution.',
       imageUrl: null,
+      images: [],
       documentUrl: null,
       documentName: null,
     },
     {
       id: 'cert-2',
-      title: 'JavaScript Algorithms & Data Structures',
+      category: 'participations',
+      title: 'Certificate of Appreciation – AI Vision Based Automation Cabin | Innovsense 2026',
       description:
-        'freeCodeCamp — Deep dive into ES6+, OOP, functional programming, algorithm design, and data structure fundamentals.',
+        'Participated as a team member in the AI Vision Based Automation Cabin project. Contributed ideas toward the development of a working prototype.',
       imageUrl: null,
+      images: [],
       documentUrl: null,
       documentName: null,
     },
     {
       id: 'cert-3',
-      title: 'React — The Complete Guide',
+      category: 'achievements',
+      title: 'Published Indian Patent Application – Self-powered Intelligent Irrigation Sprinkler',
       description:
-        'Udemy (Maximilian Schwarzmüller) — Hooks, Context API, Redux, Next.js basics, and building production-grade React apps.',
+        'Associated with the published Indian patent application titled "Self-powered Intelligent Irrigation Sprinkler with Integrated Hydro-Generator".',
       imageUrl: null,
+      images: [],
+      documentUrl: null,
+      documentName: null,
+    },
+    {
+      id: 'cert-4',
+      category: 'participations',
+      title: 'NSS Special Camp – Youth for Cleanliness | 2023–2024 & 2024–2025',
+      description:
+        'Participated in the NSS Special Camp themed "Youth for Cleanliness". Camp conducted from 28 September 2023 to 4 October 2023.',
+      imageUrl: null,
+      images: [],
+      documentUrl: null,
+      documentName: null,
+    },
+    {
+      id: 'cert-5',
+      category: 'achievements',
+      title: 'Class Representative – Semester 1',
+      description:
+        'Served as the Class Representative during Semester 1. Acted as a communication link between students and faculty. Supported class administration.',
+      imageUrl: null,
+      images: [],
+      documentUrl: null,
+      documentName: null,
+    },
+    {
+      id: 'cert-6',
+      category: 'participations',
+      title: 'Building Next-Generation Applications Using Generative AI – Workshop',
+      description:
+        'Participated in a one-day workshop on "Building Next-Generation Applications Using Generative AI". Learned the fundamentals of LLMs and GenAI workflows.',
+      imageUrl: null,
+      images: [],
       documentUrl: null,
       documentName: null,
     },
@@ -146,9 +184,9 @@ export const defaultContent: PortfolioContent = {
   contact: {
     phone: '+91 98765 43210',
     whatsapp: '919876543210',
-    linkedin: 'https://linkedin.com/in/nadin-k',
-    github: 'https://github.com/nadin-k',
-    email: 'nadin.k@example.com',
+    linkedin: 'https://linkedin.com/in/nadin-kishore-r',
+    github: 'https://github.com/Nadin-kishore-R',
+    email: 'nadinkishore24@gmail.com',
   },
 
   resume: {
@@ -158,8 +196,13 @@ export const defaultContent: PortfolioContent = {
   },
 
   logo: {
-    imageUrl: null,
+    imageUrl: '/nk-logo.png',
   },
 
-  backgroundImageUrl: SEASHORE_BG,
+  backgroundImageUrl: MOUNTAINS_BG,
+
+  textSpacing: {
+    letterSpacing: '0em',
+    lineHeight: '1.6',
+  },
 };

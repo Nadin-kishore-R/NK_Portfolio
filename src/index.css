@@ -2,170 +2,265 @@
 
 /* ============================================================
    NK Portfolio — Global Styles (Tailwind v4)
+   Design tokens + Dark/Light theme + Animation utilities
    ============================================================ */
 
 @theme {
-  /* Fonts */
   --font-family-sans: 'Inter', system-ui, sans-serif;
   --font-family-display: 'Outfit', system-ui, sans-serif;
 
-  /* Ocean palette */
-  --color-ocean-50: oklch(97.8% 0.012 221);
-  --color-ocean-100: oklch(95% 0.028 221);
-  --color-ocean-200: oklch(88% 0.06 221);
-  --color-ocean-300: oklch(79% 0.1 221);
-  --color-ocean-400: oklch(67% 0.14 221);
-  --color-ocean-500: oklch(56% 0.17 221);
-  --color-ocean-600: oklch(46% 0.16 221);
-  --color-ocean-700: oklch(38% 0.14 221);
-  --color-ocean-800: oklch(30% 0.11 221);
-  --color-ocean-900: oklch(22% 0.08 221);
-  --color-ocean-950: oklch(15% 0.06 221);
+  /* Ocean / seafoam / sand tokens (used by Tailwind utilities) */
+  --color-ocean-50:    oklch(97.8% 0.012 221);
+  --color-ocean-100:   oklch(95%   0.028 221);
+  --color-ocean-200:   oklch(88%   0.06  221);
+  --color-ocean-300:   oklch(79%   0.10  221);
+  --color-ocean-400:   oklch(67%   0.14  221);
+  --color-ocean-500:   oklch(56%   0.17  221);
+  --color-ocean-600:   oklch(46%   0.16  221);
+  --color-ocean-700:   oklch(38%   0.14  221);
+  --color-ocean-800:   oklch(30%   0.11  221);
+  --color-ocean-900:   oklch(22%   0.08  221);
+  --color-ocean-950:   oklch(15%   0.06  221);
 
-  /* Seafoam palette */
-  --color-seafoam-50: oklch(97.5% 0.015 168);
-  --color-seafoam-100: oklch(94% 0.035 168);
-  --color-seafoam-200: oklch(87% 0.07 168);
-  --color-seafoam-300: oklch(78% 0.12 168);
-  --color-seafoam-400: oklch(67% 0.16 168);
-  --color-seafoam-500: oklch(57% 0.17 168);
-  --color-seafoam-600: oklch(47% 0.15 168);
-  --color-seafoam-700: oklch(38% 0.12 168);
-  --color-seafoam-800: oklch(30% 0.09 168);
-  --color-seafoam-900: oklch(22% 0.07 168);
+  --color-seafoam-50:  oklch(97.5% 0.015 168);
+  --color-seafoam-100: oklch(94%   0.035 168);
+  --color-seafoam-200: oklch(87%   0.07  168);
+  --color-seafoam-300: oklch(78%   0.12  168);
+  --color-seafoam-400: oklch(67%   0.16  168);
+  --color-seafoam-500: oklch(57%   0.17  168);
+  --color-seafoam-600: oklch(47%   0.15  168);
+  --color-seafoam-700: oklch(38%   0.12  168);
+  --color-seafoam-800: oklch(30%   0.09  168);
+  --color-seafoam-900: oklch(22%   0.07  168);
 
-  /* Sand/gold palette */
-  --color-sand-50: oklch(98.5% 0.01 90);
-  --color-sand-100: oklch(96% 0.03 90);
-  --color-sand-200: oklch(92% 0.07 90);
-  --color-sand-300: oklch(86% 0.13 90);
-  --color-sand-400: oklch(78% 0.18 90);
-  --color-sand-500: oklch(70% 0.18 90);
-  --color-sand-600: oklch(58% 0.16 90);
-  --color-sand-700: oklch(46% 0.13 90);
+  --color-sand-50:     oklch(98.5% 0.01  90);
+  --color-sand-300:    oklch(86%   0.13  90);
+  --color-sand-400:    oklch(78%   0.18  90);
+  --color-sand-500:    oklch(70%   0.18  90);
+  --color-sand-600:    oklch(58%   0.16  90);
+  --color-sand-700:    oklch(46%   0.13  90);
 
-  /* Animations */
-  --animate-spin-slow: spin 8s linear infinite;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
+  /* Galaxy / nebula palette (dark mode) */
+  --color-galaxy-50:   oklch(97%   0.015 280);
+  --color-galaxy-200:  oklch(85%   0.06  280);
+  --color-galaxy-400:  oklch(65%   0.18  280);
+  --color-galaxy-500:  oklch(52%   0.22  280);
+  --color-galaxy-600:  oklch(42%   0.20  280);
+  --color-galaxy-900:  oklch(12%   0.06  280);
+  --color-nebula-400:  oklch(68%   0.20  320);
+  --color-star-300:    oklch(88%   0.05  220);
 }
 
-/* Keyframes */
+/* ─────────────────────────────────────────────────────────────
+   THEME CUSTOM PROPERTIES
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --user-letter-spacing: 0em;
+  --user-line-height:    1.6;
+
+  /* Light Theme (Mountains & Evergreen Forest) — High Contrast */
+  --bg-overlay:         rgba(10,35,15,0.38);
+  --bg-overlay-2:       rgba(20,50,20,0.25);
+  --glass-bg:           rgba(255,255,255,0.92);
+  --glass-bg-hover:     rgba(255,255,255,0.98);
+  --glass-border:       rgba(255,255,255,0.95);
+  --glass-border-hover: rgba(34,197,94,0.60);
+  --card-shadow:        rgba(0,0,0,0.10);
+  --heading-color:      #ffffff;
+  --heading-shadow:     rgba(0,0,0,0.65);
+  --body-text:          #0f172a;
+  --body-text-soft:     #1e293b;
+  --muted-text:         #334155;
+  --accent-1:           #15803d;
+  --accent-2:           #16a34a;
+  --accent-gradient:    linear-gradient(90deg,#15803d,#22c55e);
+  --watermark-color:    #14532d;
+  --section-bg:         transparent;
+  --divider:            rgba(34,197,94,0.35);
+  --shimmer-from:       #86efac;
+  --shimmer-mid:        #f0fdf4;
+  --shimmer-to:         #22c55e;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme (Tranquil Space View) — Maximum Contrast & Readability */
+  --bg-overlay:         rgba(3,7,18,0.76);
+  --bg-overlay-2:       rgba(10,15,30,0.60);
+  --glass-bg:           rgba(15,23,42,0.92);
+  --glass-bg-hover:     rgba(24,33,60,0.97);
+  --glass-border:       rgba(255,255,255,0.18);
+  --glass-border-hover: rgba(56,189,248,0.60);
+  --card-shadow:        rgba(0,0,0,0.50);
+  --heading-color:      #ffffff;
+  --heading-shadow:     rgba(0,0,0,0.90);
+  --body-text:          #f8fafc;
+  --body-text-soft:     #e2e8f0;
+  --muted-text:         #cbd5e1;
+  --accent-1:           #38bdf8;
+  --accent-2:           #818cf8;
+  --accent-gradient:    linear-gradient(90deg,#38bdf8,#818cf8);
+  --watermark-color:    #1e1b4b;
+  --section-bg:         transparent;
+  --divider:            rgba(56,189,248,0.30);
+  --shimmer-from:       #38bdf8;
+  --shimmer-mid:        #e0f2fe;
+  --shimmer-to:         #818cf8;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   KEYFRAMES
+   ───────────────────────────────────────────────────────────── */
 @keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
 }
-
+@keyframes shimmer-slide {
+  0%,100% { transform: translateX(-100%); }
+  50%      { transform: translateX(100%); }
+}
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.6); }
+  0%,100% { box-shadow: 0 0 20px rgba(14,165,233,0.3); }
+  50%     { box-shadow: 0 0 40px rgba(14,165,233,0.6); }
 }
-
+@keyframes glow-pulse-dark {
+  0%,100% { box-shadow: 0 0 20px rgba(129,140,248,0.3); }
+  50%     { box-shadow: 0 0 50px rgba(192,132,252,0.6); }
+}
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; transform: scale(0.9); }
+  50%     { opacity: 1.0; transform: scale(1.1); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(24px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(24px) rotate(-360deg); }
+}
+@keyframes draw-underline {
+  from { width: 0; }
+  to   { width: 60%; }
 }
 
-/* ── Base ── */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+/* ─────────────────────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 72px;  /* navbar height */
 }
 
 body {
   margin: 0;
   padding: 0;
   font-family: 'Inter', system-ui, sans-serif;
-  background: #0c4a6e;
-  color: #1e293b;
+  letter-spacing: var(--user-letter-spacing, 0em);
+  line-height: var(--user-line-height, 1.6);
+  background: #14532d;   /* forest green fallback before mountains bg loads */
+  color: var(--body-text);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+[data-theme="dark"] body { background: #050510; }
+
 ::selection {
-  background: rgba(14, 165, 233, 0.3);
-  color: #0c4a6e;
+  background: rgba(129,140,248,0.3);
+  color: #e2e8f0;
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 165, 233, 0.4);
+  background: var(--accent-1);
   border-radius: 3px;
+  opacity: 0.5;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.7); }
 
-/* ── Utility classes ── */
+/* ─────────────────────────────────────────────────────────────
+   GLASS MORPHISM (Optimized for 120fps stutter-free scroll)
+   ───────────────────────────────────────────────────────────── */
 .glass {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: 1rem;
-  transition: all 0.3s ease;
+  /* CRITICAL: Never include transform here — it fights Framer Motion scroll animations */
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.28);
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 8px 32px rgba(14, 165, 233, 0.15);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 8px 28px var(--card-shadow);
 }
 
+/* ─────────────────────────────────────────────────────────────
+   PERFORMANCE: Layer isolation for sections
+   ───────────────────────────────────────────────────────────── */
+section {
+  isolation: isolate;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SECTION HEADINGS
+   ───────────────────────────────────────────────────────────── */
 .section-heading {
   font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  color: #0c4a6e;
-  text-shadow: 0 2px 8px rgba(14, 165, 233, 0.2);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  color: var(--heading-color);
+  text-shadow: 0 2px 12px var(--heading-shadow);
   position: relative;
   display: inline-block;
+  transition: color 0.4s ease;
 }
 
 .section-heading::after {
   content: '';
   position: absolute;
-  bottom: -6px;
+  bottom: -8px;
   left: 0;
-  width: 60%;
+  width: 0;
   height: 3px;
-  background: linear-gradient(90deg, #38bdf8, #14b8a6, transparent);
+  background: var(--accent-gradient);
   border-radius: 2px;
+  animation: draw-underline 0.7s ease-out 0.3s forwards;
 }
 
+/* ─────────────────────────────────────────────────────────────
+   EDIT MODE AFFORDANCES
+   ───────────────────────────────────────────────────────────── */
 .editable-outline {
-  outline: 2px dashed rgba(56, 189, 248, 0.5);
+  outline: 2px dashed rgba(56,189,248,0.5);
   outline-offset: 4px;
   border-radius: 4px;
   cursor: text;
   transition: outline-color 0.2s;
 }
-
 .editable-outline:hover,
 .editable-outline:focus {
-  outline-color: rgba(14, 165, 233, 0.85);
-  background: rgba(240, 249, 255, 0.15);
+  outline-color: var(--accent-1);
+  background: rgba(129,140,248,0.08);
 }
 
+/* ─────────────────────────────────────────────────────────────
+   SHIMMER TEXT
+   ───────────────────────────────────────────────────────────── */
 .shimmer-text {
   background: linear-gradient(
     90deg,
-    #7dd3fc 0%,
-    #f0f9ff 40%,
-    #38bdf8 60%,
-    #7dd3fc 100%
+    var(--shimmer-from) 0%,
+    var(--shimmer-mid)  40%,
+    var(--shimmer-to)   60%,
+    var(--shimmer-from) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -174,19 +269,88 @@ body {
   animation: shimmer 2.5s linear infinite;
 }
 
-.text-glow {
-  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+/* ─────────────────────────────────────────────────────────────
+   SECTION WRAPPER — subtle tinted band per section
+   ───────────────────────────────────────────────────────────── */
+.section-band {
+  position: relative;
+  background: var(--glass-bg);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  /* Removed backdrop-filter: blur — major scroll perf killer */
 }
 
-.text-glow-sm {
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+/* ─────────────────────────────────────────────────────────────
+   STAT CARD (Hero stats bar)
+   ───────────────────────────────────────────────────────────── */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--glass-bg);
+  /* Removed backdrop-filter on stat-card — 4 blurred elements simultaneously tanks scroll FPS */
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  flex: 1;
+  min-width: 100px;
+  transform: translateZ(0); /* own compositor layer */
+}
+.stat-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 8px 24px var(--card-shadow);
+  transform: translateY(-3px) translateZ(0);
+}
+.stat-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-top: 0.25rem;
 }
 
-.no-select {
-  user-select: none;
-  -webkit-user-select: none;
+/* ─────────────────────────────────────────────────────────────
+   TIMELINE (Education)
+   ───────────────────────────────────────────────────────────── */
+.timeline-line {
+  position: absolute;
+  left: 18px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-1), transparent);
+  border-radius: 1px;
 }
 
-.font-display {
-  font-family: 'Outfit', system-ui, sans-serif;
+/* ─────────────────────────────────────────────────────────────
+   MISC UTILITIES
+   ───────────────────────────────────────────────────────────── */
+.text-glow    { text-shadow: 0 0 24px rgba(34,197,94,0.6); }
+.text-glow-sm { text-shadow: 0 0 12px rgba(34,197,94,0.5); }
+.no-select    { user-select: none; -webkit-user-select: none; }
+.font-display { font-family: 'Outfit', system-ui, sans-serif; }
+
+/* Dark mode — galaxy-specific glow */
+[data-theme="dark"] .text-glow    { text-shadow: 0 0 30px #818cf8, 0 0 60px #c084fc; }
+[data-theme="dark"] .text-glow-sm { text-shadow: 0 0 15px #818cf8; }
+[data-theme="dark"] .section-heading::after { animation: draw-underline 0.7s ease-out 0.3s forwards; }
+
+/* Floating particles bg hint for dark mode sections */
+[data-theme="dark"] .glass-card {
+  box-shadow: 0 0 0 1px rgba(129,140,248,0.08), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+[data-theme="dark"] .glass-card:hover {
+  box-shadow: 0 16px 48px rgba(139,92,246,0.25), 0 0 0 1px rgba(192,132,252,0.3);
 }

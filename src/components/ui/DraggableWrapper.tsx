@@ -32,6 +32,17 @@ export function DraggableWrapper({
   const dragStart = useRef({ mouseX: 0, mouseY: 0, posX: 0, posY: 0 });
   const [dragging, setDragging] = useState(false);
 
+  const currentPos = useRef({ x: pos.x, y: pos.y });
+
+  React.useEffect(() => {
+    if (!isDragging.current) {
+      currentPos.current = { x: pos.x, y: pos.y };
+      if (containerRef.current) {
+        containerRef.current.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+      }
+    }
+  }, [pos.x, pos.y]);
+
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
       if (!isEditMode) return;
@@ -40,12 +51,12 @@ export function DraggableWrapper({
       dragStart.current = {
         mouseX: e.clientX,
         mouseY: e.clientY,
-        posX: pos.x,
-        posY: pos.y,
+        posX: currentPos.current.x,
+        posY: currentPos.current.y,
       };
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     },
-    [isEditMode, pos]
+    [isEditMode]
   );
 
   const onPointerMove = useCallback(
@@ -53,26 +64,31 @@ export function DraggableWrapper({
       if (!isDragging.current || !isEditMode) return;
       const dx = e.clientX - dragStart.current.mouseX;
       const dy = e.clientY - dragStart.current.mouseY;
-      setPosition(id, {
-        x: dragStart.current.posX + dx,
-        y: dragStart.current.posY + dy,
-      });
+      const newX = dragStart.current.posX + dx;
+      const newY = dragStart.current.posY + dy;
+      currentPos.current = { x: newX, y: newY };
+      if (containerRef.current) {
+        containerRef.current.style.transform = `translate(${newX}px, ${newY}px)`;
+      }
     },
-    [id, isEditMode, setPosition]
+    [isEditMode]
   );
 
   const onPointerUp = useCallback(() => {
-    isDragging.current = false;
-    setDragging(false);
-  }, []);
+    if (isDragging.current) {
+      isDragging.current = false;
+      setDragging(false);
+      setPosition(id, currentPos.current);
+    }
+  }, [id, setPosition]);
 
   return (
     <div
       ref={containerRef}
       className={['relative', className].join(' ')}
       style={{
-        transform: `translate(${pos.x}px, ${pos.y}px)`,
-        transition: dragging ? 'none' : 'transform 0.1s ease',
+        transform: (pos.x !== 0 || pos.y !== 0) ? `translate(${pos.x}px, ${pos.y}px)` : undefined,
+        transition: dragging ? 'none' : ((pos.x !== 0 || pos.y !== 0) ? 'transform 0.1s ease' : undefined),
         ...style,
       }}
     >
@@ -88,14 +104,12 @@ export function DraggableWrapper({
         </div>
       )}
       <div
-        className="rounded-xl transition-all duration-200"
-        style={{
-          outline: isEditMode
-            ? dragging
-              ? '2px solid rgba(14,165,233,0.8)'
-              : '2px dashed rgba(14,165,233,0.4)'
-            : '2px solid transparent',
-        }}
+        className={isEditMode ? 'rounded-xl transition-all duration-200' : ''}
+        style={isEditMode ? {
+          outline: dragging
+            ? '2px solid rgba(14,165,233,0.8)'
+            : '2px dashed rgba(14,165,233,0.4)',
+        } : undefined}
       >
         {children}
       </div>

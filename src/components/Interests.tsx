@@ -1,15 +1,56 @@
 import React, { useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
-import { MdAdd, MdDelete, MdEdit } from 'react-icons/md';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import { useContentStore, useEditModeStore } from '../store';
+import { MdAdd, MdDelete, MdEdit, MdExplore, MdFavorite } from 'react-icons/md';
+import { useScrollReveal, revealUp, staggerContainer, cardReveal } from '../hooks/useScrollReveal';
+import { useContentStore, useEditModeStore, useThemeStore } from '../store';
 import { Modal } from './ui/Modal';
 import { FormField } from './ui/FormField';
 import { Button } from './ui/Button';
-import { Card } from './ui/Card';
 import type { Interest } from '../types/content';
 
-const INTEREST_ICONS = ['🌊', '🎨', '💻', '📸', '🎵', '📚', '🏄', '🌿', '✈️', '🔬'];
+const INTEREST_META: Record<string, { icon: string; tags: string[]; gradient: string }> = {
+  'Web Development': {
+    icon: '💻',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js'],
+    gradient: 'linear-gradient(135deg, #0ea5e9, #38bdf8)',
+  },
+  'AI & Machine Learning': {
+    icon: '🤖',
+    tags: ['Deep Learning', 'Computer Vision', 'LLMs', 'Python'],
+    gradient: 'linear-gradient(135deg, #8b5cf6, #c084fc)',
+  },
+  'UI/UX Design': {
+    icon: '🎨',
+    tags: ['Figma', 'Micro-interactions', 'Design Systems', 'Prototyping'],
+    gradient: 'linear-gradient(135deg, #ec4899, #f43f5e)',
+  },
+  'Open Source & Community': {
+    icon: '🌐',
+    tags: ['GitHub', 'Collaboration', 'Documentation', 'Code Review'],
+    gradient: 'linear-gradient(135deg, #10b981, #14b8a6)',
+  },
+  'Cloud & DevOps': {
+    icon: '☁️',
+    tags: ['Vercel', 'Docker', 'CI/CD Pipelines', 'APIs'],
+    gradient: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
+  },
+  'Photography & Visual Arts': {
+    icon: '📸',
+    tags: ['Nature', 'Composition', 'Color Grading', 'Creative Eye'],
+    gradient: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+  },
+};
+
+const DEFAULT_GRADIENTS = [
+  'linear-gradient(135deg, #0ea5e9, #38bdf8)',
+  'linear-gradient(135deg, #8b5cf6, #c084fc)',
+  'linear-gradient(135deg, #10b981, #14b8a6)',
+  'linear-gradient(135deg, #f59e0b, #fbbf24)',
+  'linear-gradient(135deg, #ec4899, #f43f5e)',
+  'linear-gradient(135deg, #06b6d4, #3b82f6)',
+];
+
+const DEFAULT_ICONS = ['🚀', '💡', '🎧', '🔬', '📚', '🏄', '🌿', '🎯'];
 
 const emptyInterest = (): Interest => ({
   id: `int-${Date.now()}`,
@@ -18,10 +59,11 @@ const emptyInterest = (): Interest => ({
 });
 
 export function Interests() {
-  const { ref, inView } = useScrollReveal();
+  const { ref, inView } = useScrollReveal({ amount: 0.10 });
   const interests = useContentStore((s) => s.content.interests);
   const updateContent = useContentStore((s) => s.updateContent);
   const isEditMode = useEditModeStore((s) => s.isEditMode);
+  const isDark = useThemeStore((s) => s.mode === 'dark');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Interest | null>(null);
@@ -39,88 +81,176 @@ export function Interests() {
   const deleteInterest = (id: string) =>
     updateContent({ interests: interests.filter((i) => i.id !== id) });
 
-  const containerVariants: Variants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.08 } },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, scale: 0.9, y: 16 },
-    visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] } },
-  };
-
   return (
-    <section id="interests" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
+    <section id="interests" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          variants={staggerContainer(0.10, 0.05)}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
         >
-          <div className="flex items-center justify-between mb-10">
-            <h2 className="section-heading">Area of Interest</h2>
+          {/* Header */}
+          <motion.div variants={revealUp} className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                  <MdExplore size={14} /> Passion & Domains
+                </span>
+              </div>
+              <h2 className="section-heading">Areas of Interest</h2>
+              <p className="text-sm sm:text-base mt-2 max-w-xl" style={{ color: isDark ? '#94a3b8' : '#475569' }}>
+                The fields, creative outlets, and technical spheres that excite me, drive my curiosity, and inspire my projects.
+              </p>
+            </div>
+
             {isEditMode && (
-              <Button variant="secondary" size="sm" icon={<MdAdd />}
-                onClick={() => { setEditing(emptyInterest()); setModalOpen(true); }}>
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={<MdAdd />}
+                onClick={() => { setEditing(emptyInterest()); setModalOpen(true); }}
+              >
                 Add Interest
               </Button>
             )}
-          </div>
+          </motion.div>
 
           {interests.length === 0 ? (
-            <p className="text-center text-ocean-500 py-10">
-              {isEditMode ? 'No interests added yet. Click "Add Interest" to begin.' : 'Interests coming soon.'}
-            </p>
+            <div className="glass-card p-12 text-center">
+              <p style={{ color: isDark ? '#94a3b8' : '#64748b' }}>
+                {isEditMode ? 'No interests added yet. Click "Add Interest" to begin.' : 'Interests coming soon.'}
+              </p>
+            </div>
           ) : (
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
-            >
-              {interests.map((item, i) => (
-                <motion.div key={item.id} variants={itemVariants}>
-                  <Card className="relative group text-center">
-                    <div className="text-3xl mb-2">{INTEREST_ICONS[i % INTEREST_ICONS.length]}</div>
-                    <h4 className="font-display font-semibold text-ocean-900 text-base">{item.title}</h4>
-                    {item.description && (
-                      <p className="text-sm text-ocean-600 mt-1 leading-relaxed">{item.description}</p>
-                    )}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {interests.map((item, i) => {
+                const meta = INTEREST_META[item.title] ?? {
+                  icon: DEFAULT_ICONS[i % DEFAULT_ICONS.length],
+                  tags: ['Curiosity', 'Exploration', 'Deep Dive'],
+                  gradient: DEFAULT_GRADIENTS[i % DEFAULT_GRADIENTS.length],
+                };
+
+                return (
+                  <motion.div
+                    key={item.id}
+                    variants={cardReveal}
+                    className="glass-card p-6 flex flex-col justify-between relative group"
+                  >
+                    <div>
+                      {/* Top icon and title */}
+                      <div className="flex items-center gap-3 mb-3">
+                        <div
+                          className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-lg flex-shrink-0"
+                          style={{
+                            background: meta.gradient,
+                            boxShadow: isDark
+                              ? '0 8px 24px rgba(139,92,246,0.25)'
+                              : '0 8px 20px rgba(14,165,233,0.2)',
+                          }}
+                        >
+                          {meta.icon}
+                        </div>
+                        <div>
+                          <h4
+                            className="font-display font-bold text-base leading-tight"
+                            style={{ color: isDark ? '#f1f5f9' : '#0c4a6e' }}
+                          >
+                            {item.title}
+                          </h4>
+                          <span
+                            className="text-xs font-medium"
+                            style={{ color: isDark ? '#818cf8' : '#0284c7' }}
+                          >
+                            Area #{i + 1}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Description */}
+                      <p
+                        className="text-sm leading-relaxed mb-4"
+                        style={{ color: isDark ? '#94a3b8' : '#475569' }}
+                      >
+                        {item.description || 'Deep curiosity and hands-on dedication to mastering this domain.'}
+                      </p>
+
+                      {/* Tag pills filling the card content */}
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {meta.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-xs px-2.5 py-0.5 rounded-md font-medium border"
+                            style={{
+                              background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
+                              borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
+                              color: isDark ? '#cbd5e1' : '#334155',
+                            }}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Edit controls */}
                     {isEditMode && (
-                      <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex gap-1.5 absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => { setEditing(item); setModalOpen(true); }}
-                          className="p-1 rounded-lg text-ocean-600 hover:bg-white/30"
+                          className="p-1.5 rounded-lg glass text-sky-400 hover:bg-white/20 transition-colors"
+                          aria-label="Edit interest"
                         >
                           <MdEdit size={14} />
                         </button>
                         <button
                           onClick={() => deleteInterest(item.id)}
-                          className="p-1 rounded-lg text-red-500 hover:bg-red-50/30"
+                          className="p-1.5 rounded-lg glass text-red-400 hover:bg-red-500/20 transition-colors"
+                          aria-label="Delete interest"
                         >
                           <MdDelete size={14} />
                         </button>
                       </div>
                     )}
-                  </Card>
-                </motion.div>
-              ))}
-            </motion.div>
+                  </motion.div>
+                );
+              })}
+            </div>
           )}
         </motion.div>
       </div>
 
+      {/* Edit modal */}
       {editing && (
-        <Modal isOpen={modalOpen} onClose={() => { setModalOpen(false); setEditing(null); }} title="Area of Interest" size="sm">
+        <Modal
+          isOpen={modalOpen}
+          onClose={() => { setModalOpen(false); setEditing(null); }}
+          title="Edit Area of Interest"
+          size="sm"
+        >
           <div className="flex flex-col gap-3">
-            <FormField id="int-title" label="Title" value={editing.title}
-              onChange={(v) => setEditing({ ...editing, title: v })} required />
-            <FormField id="int-desc" label="Description (optional)" type="textarea"
-              value={editing.description ?? ''} onChange={(v) => setEditing({ ...editing, description: v })} rows={2} />
+            <FormField
+              id="int-title"
+              label="Title / Domain Name"
+              value={editing.title}
+              onChange={(v) => setEditing({ ...editing, title: v })}
+              placeholder="e.g. Distributed Systems"
+              required
+            />
+            <FormField
+              id="int-desc"
+              label="Description"
+              type="textarea"
+              value={editing.description ?? ''}
+              onChange={(v) => setEditing({ ...editing, description: v })}
+              placeholder="Why this area inspires you..."
+              rows={3}
+            />
           </div>
           <div className="flex justify-end gap-2 mt-4">
-            <Button variant="ghost" onClick={() => { setModalOpen(false); setEditing(null); }}>Cancel</Button>
+            <Button variant="ghost" onClick={() => { setModalOpen(false); setEditing(null); }}>
+              Cancel
+            </Button>
             <Button onClick={() => saveInterest(editing)}>Save</Button>
           </div>
         </Modal>

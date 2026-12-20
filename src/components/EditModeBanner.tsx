@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MdSave, MdLogout, MdEdit } from 'react-icons/md';
 import { useEditMode } from '../hooks/useEditMode';
-import { useAuthStore } from '../store';
+import { useAuthStore, useEditModeStore } from '../store';
 
 /**
  * EditModeBanner — persistent top banner shown when in Edit Mode.
@@ -11,8 +11,16 @@ import { useAuthStore } from '../store';
 export function EditModeBanner() {
   const { isEditMode, saveChanges, exitEditMode } = useEditMode();
   const signOut = useAuthStore((s) => s.signOut);
+  const setShowAdminPortal = useEditModeStore((s) => s.setShowAdminPortal);
+  const [justSaved, setJustSaved] = React.useState(false);
 
   if (!isEditMode) return null;
+
+  const handleManualSave = () => {
+    saveChanges();
+    setJustSaved(true);
+    setTimeout(() => setJustSaved(false), 2000);
+  };
 
   const handleExit = () => {
     saveChanges();
@@ -67,10 +75,22 @@ export function EditModeBanner() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={saveChanges}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-ocean-800 bg-white/30 hover:bg-white/50 border border-ocean-300/40 transition-all"
+              onClick={() => setShowAdminPortal(true)}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-sm transition-all"
             >
-              <MdSave size={14} /> Save
+              <MdEdit size={14} /> Admin Portal ↗
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleManualSave}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                justSaved
+                  ? 'bg-emerald-500 text-white shadow-md'
+                  : 'text-ocean-800 bg-white/30 hover:bg-white/50 border border-ocean-300/40'
+              }`}
+            >
+              <MdSave size={14} /> {justSaved ? 'Saved! ✓' : 'Save'}
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -78,7 +98,7 @@ export function EditModeBanner() {
               onClick={handleExit}
               className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-red-600 bg-red-50/30 hover:bg-red-50/60 border border-red-300/40 transition-all"
             >
-              <MdLogout size={14} /> Exit Edit Mode
+              <MdLogout size={14} /> Exit
             </motion.button>
           </div>
         </div>
