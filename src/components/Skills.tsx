@@ -107,13 +107,6 @@ function SkillGroup({
   );
 }
 
-const PROFICIENCY_METERS = [
-  { name: 'Frontend Engineering (React / TS)', level: 95, color: 'from-sky-400 to-blue-500' },
-  { name: 'UI/UX Design & Micro-Interactions', level: 90, color: 'from-teal-400 to-emerald-500' },
-  { name: 'Cloud & Deployment (Vercel, Git)', level: 88, color: 'from-violet-400 to-purple-600' },
-  { name: 'Clean Architecture & Code Quality', level: 92, color: 'from-amber-400 to-orange-500' },
-];
-
 export function Skills() {
   const { ref, inView } = useScrollReveal({ amount: 0.10 });
   const content = useContentStore((s) => s.content);
@@ -177,7 +170,7 @@ export function Skills() {
           </motion.div>
 
           {/* 4-Card Balanced Grid occupying all space */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <SkillGroup
               title="Languages"
               subtitle="Programming & Syntax"
@@ -233,54 +226,6 @@ export function Skills() {
               onRemove={(i) => remove('softSkills', i)}
               startIndex={skills.languages.length + skills.tools.length + skills.platforms.length}
             />
-          </div>
-
-          {/* Proficiency Breakdown Banner occupying bottom space */}
-          <div
-            className="glass-card p-6 sm:p-8"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <div>
-                <h4
-                  className="font-display font-bold text-lg sm:text-xl"
-                  style={{ color: isDark ? '#ffffff' : '#064e3b' }}
-                >
-                  Technical Mastery & Engineering Standards
-                </h4>
-                <p className="text-xs sm:text-sm" style={{ color: isDark ? '#cbd5e1' : '#334155' }}>
-                  Self-assessed focus and implementation depth across core technical domains.
-                </p>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
-                <span>Continuously Expanding</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-6">
-              {PROFICIENCY_METERS.map((meter, i) => (
-                <div key={meter.name} className="space-y-2">
-                  <div className="flex justify-between items-center text-xs sm:text-sm font-semibold">
-                    <span style={{ color: isDark ? '#f8fafc' : '#0f172a' }}>{meter.name}</span>
-                    <span style={{ color: isDark ? '#38bdf8' : '#0284c7' }}>{meter.level}%</span>
-                  </div>
-                  <div
-                    className="h-2.5 w-full rounded-full overflow-hidden p-0.5"
-                    style={{
-                      background: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
-                    }}
-                  >
-                    <div
-                      className={`h-full rounded-full bg-gradient-to-r ${meter.color} transition-all duration-700 ease-out`}
-                      style={{
-                        width: inView ? `${meter.level}%` : '0%',
-                        transitionDelay: `${100 + i * 80}ms`,
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </motion.div>
       </div>

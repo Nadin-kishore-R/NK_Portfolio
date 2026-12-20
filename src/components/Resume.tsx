@@ -1,8 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MdVisibility, MdDownload, MdUploadFile, MdDelete, MdDescription, MdCheckCircle, MdSchool, MdWorkOutline, MdEmail } from 'react-icons/md';
-import { useScrollReveal, revealUp, revealLeft, revealRight, staggerContainer } from '../hooks/useScrollReveal';
-import { smoothScrollTo } from '../hooks/useSmoothScroll';
+import { MdVisibility, MdDownload, MdUploadFile, MdDelete, MdDescription, MdCheckCircle } from 'react-icons/md';
+import { useScrollReveal, revealUp, staggerContainer } from '../hooks/useScrollReveal';
 import { useContentStore, useEditModeStore, useThemeStore } from '../store';
 import { Modal } from './ui/Modal';
 import { PDFViewer } from './ui/PDFViewer';
@@ -61,10 +60,9 @@ export function Resume() {
             </p>
           </motion.div>
 
-          {/* 2-Column Responsive Layout filling horizontal space */}
-          <div className="grid md:grid-cols-12 gap-8 items-stretch">
-            {/* Left Card: PDF Download & Actions (6 cols) */}
-            <motion.div variants={revealLeft} className="md:col-span-6 flex flex-col">
+          {/* Centered Resume Card */}
+          <div className="max-w-xl mx-auto">
+            <motion.div variants={revealUp} className="flex flex-col">
               <div className="glass-card p-8 flex-1 flex flex-col justify-between items-center text-center relative group">
                 <div className="flex flex-col items-center">
                   {/* Decorative Icon */}
@@ -173,95 +171,6 @@ export function Resume() {
                     />
                   </div>
                 )}
-              </div>
-            </motion.div>
-
-            {/* Right Card: Executive Qualifications & Overview (6 cols) */}
-            <motion.div variants={revealRight} className="md:col-span-6 flex flex-col">
-              <div className="glass-card p-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-4">
-                    <span
-                      className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
-                      style={{
-                        background: isDark ? 'rgba(129,140,248,0.12)' : 'rgba(14,165,233,0.12)',
-                        color: isDark ? '#a5b4fc' : '#0284c7',
-                      }}
-                    >
-                      Executive Summary
-                    </span>
-                  </div>
-
-                  <h3
-                    className="font-display font-bold text-xl sm:text-2xl mb-4"
-                    style={{ color: isDark ? '#f1f5f9' : '#0c4a6e' }}
-                  >
-                    Engineering & Academic Profile
-                  </h3>
-
-                  <p className="text-sm leading-relaxed mb-6" style={{ color: isDark ? '#94a3b8' : '#475569' }}>
-                    Passionate student of technology with strong foundations in computer science and full-stack software development. Driven to build responsive, modern, user-centric web applications and scalable software solutions.
-                  </p>
-
-                  {/* Summary bullets */}
-                  <div className="space-y-4 mb-6">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400 mt-0.5">
-                        <MdSchool size={18} />
-                      </div>
-                      <div>
-                        <h5 className="text-sm font-bold" style={{ color: isDark ? '#e2e8f0' : '#1e293b' }}>
-                          Degree & Major
-                        </h5>
-                        <p className="text-xs" style={{ color: isDark ? '#94a3b8' : '#64748b' }}>
-                          {profile.degree || 'Bachelor of Engineering in Computer Science'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-teal-500/10 text-teal-400 mt-0.5">
-                        <MdWorkOutline size={18} />
-                      </div>
-                      <div>
-                        <h5 className="text-sm font-bold" style={{ color: isDark ? '#e2e8f0' : '#1e293b' }}>
-                          Core Focus Areas
-                        </h5>
-                        <p className="text-xs" style={{ color: isDark ? '#94a3b8' : '#64748b' }}>
-                          Modern Web Apps, Front-end UI/UX, TypeScript, Python Algorithms
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Call to action connecting to contact */}
-                <div
-                  className="p-4 rounded-xl border flex items-center justify-between"
-                  style={{
-                    background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.2)',
-                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)',
-                  }}
-                >
-                  <div className="text-xs">
-                    <span className="font-bold block" style={{ color: isDark ? '#e2e8f0' : '#0f172a' }}>
-                      Need a customized version?
-                    </span>
-                    <span style={{ color: isDark ? '#94a3b8' : '#64748b' }}>
-                      Tailored for specific roles or technical domains.
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => smoothScrollTo('#contact', { offset: -70 })}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all cursor-pointer hover:scale-105"
-                    style={{
-                      background: isDark ? 'rgba(192,132,252,0.15)' : 'rgba(14,165,233,0.15)',
-                      color: isDark ? '#c084fc' : '#0284c7',
-                    }}
-                  >
-                    <MdEmail size={14} /> Request
-                  </button>
-                </div>
               </div>
             </motion.div>
           </div>
