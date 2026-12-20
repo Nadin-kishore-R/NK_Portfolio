@@ -328,45 +328,105 @@ export function Projects() {
                         </div>
                       </div>
 
-                      {/* Bottom action bar — independent GitHub & Live Demo URLs + Details */}
+                      {/* Bottom action bar — ALWAYS show both GitHub Repository & Live Prototype side-by-side */}
                       <div
                         className="pt-4 border-t flex flex-col gap-3"
                         style={{ borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.08)' }}
                       >
-                        <div className="flex flex-wrap items-center gap-2">
-                          {githubHref && (
+                        <div className="grid grid-cols-2 gap-2">
+                          {githubHref ? (
                             <a
                               href={githubHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all hover:scale-[1.03]"
+                              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold border transition-all hover:scale-[1.02] whitespace-nowrap"
                               style={{
                                 background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)',
                                 borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.14)',
                                 color: isDark ? '#f1f5f9' : '#0f172a',
                               }}
                             >
-                              <FaGithub size={14} />
-                              <span>GitHub Repository</span>
-                              <FaExternalLinkAlt size={9} className="opacity-70" />
+                              <FaGithub size={14} className="flex-shrink-0" />
+                              <span className="truncate">GitHub Repo</span>
+                              <FaExternalLinkAlt size={9} className="opacity-70 flex-shrink-0" />
                             </a>
+                          ) : isEditMode ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditing(project);
+                                setModalOpen(true);
+                              }}
+                              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold border border-dashed transition-all cursor-pointer whitespace-nowrap"
+                              style={{
+                                borderColor: isDark ? 'rgba(148,163,184,0.4)' : 'rgba(71,85,105,0.35)',
+                                color: isDark ? '#94a3b8' : '#64748b',
+                              }}
+                              title="Add GitHub Repository URL"
+                            >
+                              <FaGithub size={14} className="flex-shrink-0" />
+                              <span className="truncate">+ GitHub URL</span>
+                            </button>
+                          ) : (
+                            <span
+                              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold border opacity-45 cursor-not-allowed whitespace-nowrap"
+                              style={{
+                                borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)',
+                                color: isDark ? '#94a3b8' : '#64748b',
+                              }}
+                              title="GitHub Repository URL not added yet"
+                            >
+                              <FaGithub size={14} className="flex-shrink-0" />
+                              <span className="truncate">GitHub Repo</span>
+                            </span>
                           )}
 
-                          {liveHref && (
+                          {liveHref ? (
                             <a
                               href={liveHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:scale-[1.03] shadow-sm"
+                              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-white transition-all hover:scale-[1.02] shadow-sm whitespace-nowrap"
                               style={{
                                 background: isDark
                                   ? 'linear-gradient(135deg, #0284c7, #6366f1)'
                                   : 'linear-gradient(135deg, #15803d, #16a34a)',
                               }}
                             >
-                              <MdOpenInNew size={14} />
-                              <span>Live Demo</span>
+                              <MdOpenInNew size={14} className="flex-shrink-0" />
+                              <span className="truncate">Live Prototype</span>
                             </a>
+                          ) : isEditMode ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditing(project);
+                                setModalOpen(true);
+                              }}
+                              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold border border-dashed transition-all cursor-pointer whitespace-nowrap"
+                              style={{
+                                borderColor: isDark ? 'rgba(56,189,248,0.55)' : 'rgba(21,128,61,0.5)',
+                                color: isDark ? '#7dd3fc' : '#15803d',
+                                background: isDark ? 'rgba(56,189,248,0.08)' : 'rgba(21,128,61,0.06)',
+                              }}
+                              title="Add Live Prototype URL"
+                            >
+                              <MdOpenInNew size={14} className="flex-shrink-0" />
+                              <span className="truncate">+ Live Prototype</span>
+                            </button>
+                          ) : (
+                            <span
+                              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold border opacity-55 cursor-not-allowed whitespace-nowrap"
+                              style={{
+                                borderColor: isDark ? 'rgba(56,189,248,0.28)' : 'rgba(21,128,61,0.28)',
+                                color: isDark ? '#7dd3fc' : '#15803d',
+                                background: isDark ? 'rgba(56,189,248,0.05)' : 'rgba(21,128,61,0.04)',
+                              }}
+                              title="Live Prototype URL not added yet"
+                            >
+                              <MdOpenInNew size={14} className="flex-shrink-0" />
+                              <span className="truncate">Live Prototype</span>
+                            </span>
                           )}
                         </div>
 
@@ -492,41 +552,59 @@ export function Projects() {
                 {/* Modal Body */}
                 <div className="flex-1 overflow-y-auto p-6 space-y-6">
                   {/* Action Links */}
-                  {(githubHref || liveHref) && (
-                    <div className="flex flex-wrap gap-2.5">
-                      {githubHref && (
-                        <a
-                          href={githubHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all hover:scale-[1.02]"
-                          style={{
-                            background: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff',
-                            borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.18)',
-                            color: isDark ? '#f1f5f9' : '#0f172a',
-                          }}
-                        >
-                          <FaGithub size={16} /> GitHub Repository
-                          <FaExternalLinkAlt size={10} className="opacity-70" />
-                        </a>
-                      )}
-                      {liveHref && (
-                        <a
-                          href={liveHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white transition-all hover:scale-[1.02] shadow-md"
-                          style={{
-                            background: isDark
-                              ? 'linear-gradient(135deg, #0284c7, #6366f1)'
-                              : 'linear-gradient(135deg, #15803d, #16a34a)',
-                          }}
-                        >
-                          <MdOpenInNew size={16} /> Live Demo
-                        </a>
-                      )}
-                    </div>
-                  )}
+                  <div className="flex flex-wrap gap-2.5">
+                    {githubHref ? (
+                      <a
+                        href={githubHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all hover:scale-[1.02]"
+                        style={{
+                          background: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff',
+                          borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.18)',
+                          color: isDark ? '#f1f5f9' : '#0f172a',
+                        }}
+                      >
+                        <FaGithub size={16} /> GitHub Repository
+                        <FaExternalLinkAlt size={10} className="opacity-70" />
+                      </a>
+                    ) : (
+                      <span
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border opacity-45 cursor-not-allowed"
+                        style={{
+                          borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(15,23,42,0.15)',
+                          color: isDark ? '#94a3b8' : '#64748b',
+                        }}
+                      >
+                        <FaGithub size={16} /> GitHub Repository
+                      </span>
+                    )}
+                    {liveHref ? (
+                      <a
+                        href={liveHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white transition-all hover:scale-[1.02] shadow-md"
+                        style={{
+                          background: isDark
+                            ? 'linear-gradient(135deg, #0284c7, #6366f1)'
+                            : 'linear-gradient(135deg, #15803d, #16a34a)',
+                        }}
+                      >
+                        <MdOpenInNew size={16} /> Live Prototype
+                      </a>
+                    ) : (
+                      <span
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border opacity-55 cursor-not-allowed"
+                        style={{
+                          borderColor: isDark ? 'rgba(56,189,248,0.3)' : 'rgba(21,128,61,0.3)',
+                          color: isDark ? '#7dd3fc' : '#15803d',
+                        }}
+                      >
+                        <MdOpenInNew size={16} /> Live Prototype (Coming Soon)
+                      </span>
+                    )}
+                  </div>
 
                   {/* Full Description */}
                   <div>

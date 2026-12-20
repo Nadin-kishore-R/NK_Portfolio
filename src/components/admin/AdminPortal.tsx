@@ -155,11 +155,10 @@ export function AdminPortal() {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex-shrink-0 flex items-center gap-2 md:gap-3 px-3 md:px-3.5 py-2 md:py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  isActive
+                className={`flex-shrink-0 flex items-center gap-2 md:gap-3 px-3 md:px-3.5 py-2 md:py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${isActive
                     ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25 font-bold'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
-                }`}
+                  }`}
               >
                 <span className={isActive ? 'text-slate-950' : 'text-slate-400'}>
                   {item.icon}
@@ -354,202 +353,200 @@ export function AdminPortal() {
               certCategoryFilter === 'all'
                 ? content.certifications
                 : content.certifications.filter(
-                    (c) => inferCertificationCategory(c) === certCategoryFilter
-                  );
+                  (c) => inferCertificationCategory(c) === certCategoryFilter
+                );
 
             return (
-            <div className="space-y-6">
-              {/* Header row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display font-bold text-2xl text-white">
-                    CERTIFICATIONS &amp; ACHIEVEMENTS
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                    Unified management for Course Completion, Achievements, and Participations.
-                  </p>
+              <div className="space-y-6">
+                {/* Header row */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-display font-bold text-2xl text-white">
+                      CERTIFICATIONS &amp; ACHIEVEMENTS
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                      Unified management for Course Completion, Achievements, and Participations.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setEditingCert({
+                        id: `cert-${Date.now()}`,
+                        title: '',
+                        description: '',
+                        category: certCategoryFilter === 'all' ? 'course-completion' : certCategoryFilter,
+                        organization: '',
+                        date: '',
+                        imageUrl: null,
+                        images: [],
+                        documentUrl: null,
+                        documentName: null,
+                      });
+                      setCertModalOpen(true);
+                    }}
+                    className="px-5 py-2.5 rounded-full text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition-all self-start sm:self-auto cursor-pointer"
+                  >
+                    <MdAdd size={18} /> Add Entry
+                  </button>
                 </div>
 
-                <button
-                  onClick={() => {
-                    setEditingCert({
-                      id: `cert-${Date.now()}`,
-                      title: '',
-                      description: '',
-                      category: certCategoryFilter === 'all' ? 'course-completion' : certCategoryFilter,
-                      organization: '',
-                      date: '',
-                      imageUrl: null,
-                      images: [],
-                      documentUrl: null,
-                      documentName: null,
-                    });
-                    setCertModalOpen(true);
-                  }}
-                  className="px-5 py-2.5 rounded-full text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition-all self-start sm:self-auto cursor-pointer"
-                >
-                  <MdAdd size={18} /> Add Entry
-                </button>
-              </div>
-
-              {/* Category Filter Tabs */}
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCertCategoryFilter('all')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                    certCategoryFilter === 'all'
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
-                      : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800'
-                  }`}
-                >
-                  All ({content.certifications.length})
-                </button>
-                {CERTIFICATION_CATEGORIES.map((cat) => {
-                  const count = content.certifications.filter(
-                    (c) => inferCertificationCategory(c) === cat.id
-                  ).length;
-                  const active = certCategoryFilter === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setCertCategoryFilter(cat.id)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                        active
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
-                          : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800'
+                {/* Category Filter Tabs */}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCertCategoryFilter('all')}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${certCategoryFilter === 'all'
+                        ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
+                        : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800'
                       }`}
-                    >
-                      {cat.label} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Certificates List */}
-              <div className="space-y-3">
-                {visibleCerts.length === 0 ? (
-                  <div className="p-8 rounded-2xl bg-[#0F172A] border border-slate-800 text-center text-xs text-slate-400">
-                    No entries in this category yet. Click &quot;Add Entry&quot; to create one.
-                  </div>
-                ) : (
-                  visibleCerts.map((cert) => {
-                    const index = content.certifications.findIndex((c) => c.id === cert.id);
-                    const certImages = getCertificationImages(cert);
-                    const firstImg = certImages[0] ?? null;
-                    const category = inferCertificationCategory(cert);
-
-                    return (
-                  <div
-                    key={cert.id}
-                    className="p-4 rounded-2xl bg-[#0F172A] border border-slate-800/80 hover:border-slate-700/80 flex items-center justify-between gap-4 transition-all"
                   >
-                    {/* Left: Reorder arrows */}
-                    <div className="flex flex-col gap-1 text-slate-500">
+                    All ({content.certifications.length})
+                  </button>
+                  {CERTIFICATION_CATEGORIES.map((cat) => {
+                    const count = content.certifications.filter(
+                      (c) => inferCertificationCategory(c) === cat.id
+                    ).length;
+                    const active = certCategoryFilter === cat.id;
+                    return (
                       <button
-                        disabled={index <= 0}
-                        onClick={() => {
-                          const reordered = moveItem(content.certifications, index, 'up');
-                          updateContent({ certifications: reordered });
-                        }}
-                        className="p-1 rounded hover:text-white hover:bg-slate-800 disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
-                        title="Move Up"
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setCertCategoryFilter(cat.id)}
+                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${active
+                            ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
+                            : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800'
+                          }`}
                       >
-                        <MdArrowUpward size={14} />
+                        {cat.label} ({count})
                       </button>
-                      <button
-                        disabled={index === content.certifications.length - 1}
-                        onClick={() => {
-                          const reordered = moveItem(content.certifications, index, 'down');
-                          updateContent({ certifications: reordered });
-                        }}
-                        className="p-1 rounded hover:text-white hover:bg-slate-800 disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
-                        title="Move Down"
-                      >
-                        <MdArrowDownward size={14} />
-                      </button>
-                    </div>
-
-                    {/* Thumbnail preview */}
-                    <div className="w-16 h-12 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center overflow-hidden flex-shrink-0 relative">
-                      {firstImg ? (
-                        <MediaImage asset={firstImg} alt={cert.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <span className="text-[10px] font-bold text-slate-400">Img</span>
-                      )}
-                      {certImages.length > 0 && (
-                        <span className="absolute bottom-0.5 right-0.5 px-1 rounded-sm bg-emerald-500 text-[9px] font-bold text-slate-950">
-                          {certImages.length}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Title, Category, Org, Date & Description */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                          {getCategoryLabel(category)}
-                        </span>
-                        {cert.organization && (
-                          <span className="text-[11px] text-emerald-300 truncate">{cert.organization}</span>
-                        )}
-                        {cert.date && (
-                          <span className="text-[11px] text-slate-400">{cert.date}</span>
-                        )}
-                      </div>
-                      <h4 className="font-semibold text-sm text-white truncate mt-1">{cert.title}</h4>
-                      <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                        {cert.description || 'No description provided'}
-                      </p>
-                    </div>
-
-                    {/* Right Actions */}
-                    <div className="flex items-center gap-1.5 flex-shrink-0">
-                      {firstImg && (
-                        <button
-                          onClick={async () => {
-                            const url = await mediaService.resolveMediaUrl(firstImg);
-                            if (url) setPreviewImage(url);
-                          }}
-                          className="p-2 rounded-xl text-slate-400 hover:text-emerald-400 hover:bg-slate-800 transition-colors cursor-pointer"
-                          title="Preview Image"
-                        >
-                          <MdRemoveRedEye size={16} />
-                        </button>
-                      )}
-                      <button
-                        onClick={() => {
-                          setEditingCert(cert);
-                          setCertModalOpen(true);
-                        }}
-                        className="p-2 rounded-xl text-slate-400 hover:text-sky-400 hover:bg-slate-800 transition-colors cursor-pointer"
-                        title="Edit Entry"
-                      >
-                        <MdEdit size={16} />
-                      </button>
-                      <button
-                        onClick={async () => {
-                          if (confirm(`Delete "${cert.title}" and its uploaded media?`)) {
-                            await mediaService.deleteCertificationMedia(cert);
-                            updateContent({
-                              certifications: content.certifications.filter((c) => c.id !== cert.id),
-                            });
-                            triggerSaveNotification();
-                          }
-                        }}
-                        className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors cursor-pointer"
-                        title="Delete Entry"
-                      >
-                        <MdDelete size={16} />
-                      </button>
-                    </div>
-                  </div>
                     );
-                  })
-                )}
+                  })}
+                </div>
+
+                {/* Certificates List */}
+                <div className="space-y-3">
+                  {visibleCerts.length === 0 ? (
+                    <div className="p-8 rounded-2xl bg-[#0F172A] border border-slate-800 text-center text-xs text-slate-400">
+                      No entries in this category yet. Click &quot;Add Entry&quot; to create one.
+                    </div>
+                  ) : (
+                    visibleCerts.map((cert) => {
+                      const index = content.certifications.findIndex((c) => c.id === cert.id);
+                      const certImages = getCertificationImages(cert);
+                      const firstImg = certImages[0] ?? null;
+                      const category = inferCertificationCategory(cert);
+
+                      return (
+                        <div
+                          key={cert.id}
+                          className="p-4 rounded-2xl bg-[#0F172A] border border-slate-800/80 hover:border-slate-700/80 flex items-center justify-between gap-4 transition-all"
+                        >
+                          {/* Left: Reorder arrows */}
+                          <div className="flex flex-col gap-1 text-slate-500">
+                            <button
+                              disabled={index <= 0}
+                              onClick={() => {
+                                const reordered = moveItem(content.certifications, index, 'up');
+                                updateContent({ certifications: reordered });
+                              }}
+                              className="p-1 rounded hover:text-white hover:bg-slate-800 disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
+                              title="Move Up"
+                            >
+                              <MdArrowUpward size={14} />
+                            </button>
+                            <button
+                              disabled={index === content.certifications.length - 1}
+                              onClick={() => {
+                                const reordered = moveItem(content.certifications, index, 'down');
+                                updateContent({ certifications: reordered });
+                              }}
+                              className="p-1 rounded hover:text-white hover:bg-slate-800 disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
+                              title="Move Down"
+                            >
+                              <MdArrowDownward size={14} />
+                            </button>
+                          </div>
+
+                          {/* Thumbnail preview */}
+                          <div className="w-16 h-12 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center overflow-hidden flex-shrink-0 relative">
+                            {firstImg ? (
+                              <MediaImage asset={firstImg} alt={cert.title} className="w-full h-full object-cover" />
+                            ) : (
+                              <span className="text-[10px] font-bold text-slate-400">Img</span>
+                            )}
+                            {certImages.length > 0 && (
+                              <span className="absolute bottom-0.5 right-0.5 px-1 rounded-sm bg-emerald-500 text-[9px] font-bold text-slate-950">
+                                {certImages.length}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Title, Category, Org, Date & Description */}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                {getCategoryLabel(category)}
+                              </span>
+                              {cert.organization && (
+                                <span className="text-[11px] text-emerald-300 truncate">{cert.organization}</span>
+                              )}
+                              {cert.date && (
+                                <span className="text-[11px] text-slate-400">{cert.date}</span>
+                              )}
+                            </div>
+                            <h4 className="font-semibold text-sm text-white truncate mt-1">{cert.title}</h4>
+                            <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
+                              {cert.description || 'No description provided'}
+                            </p>
+                          </div>
+
+                          {/* Right Actions */}
+                          <div className="flex items-center gap-1.5 flex-shrink-0">
+                            {firstImg && (
+                              <button
+                                onClick={async () => {
+                                  const url = await mediaService.resolveMediaUrl(firstImg);
+                                  if (url) setPreviewImage(url);
+                                }}
+                                className="p-2 rounded-xl text-slate-400 hover:text-emerald-400 hover:bg-slate-800 transition-colors cursor-pointer"
+                                title="Preview Image"
+                              >
+                                <MdRemoveRedEye size={16} />
+                              </button>
+                            )}
+                            <button
+                              onClick={() => {
+                                setEditingCert(cert);
+                                setCertModalOpen(true);
+                              }}
+                              className="p-2 rounded-xl text-slate-400 hover:text-sky-400 hover:bg-slate-800 transition-colors cursor-pointer"
+                              title="Edit Entry"
+                            >
+                              <MdEdit size={16} />
+                            </button>
+                            <button
+                              onClick={async () => {
+                                if (confirm(`Delete "${cert.title}" and its uploaded media?`)) {
+                                  await mediaService.deleteCertificationMedia(cert);
+                                  updateContent({
+                                    certifications: content.certifications.filter((c) => c.id !== cert.id),
+                                  });
+                                  triggerSaveNotification();
+                                }
+                              }}
+                              className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors cursor-pointer"
+                              title="Delete Entry"
+                            >
+                              <MdDelete size={16} />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
               </div>
-            </div>
             );
           })()}
 
@@ -1035,7 +1032,7 @@ export function AdminPortal() {
                 <div>
                   <h3 className="font-display font-bold text-2xl text-white">Projects Portfolio</h3>
                   <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                    Manage projects, GitHub &amp; Live Demo URLs, multiple screenshots, and demo videos.
+                    Manage projects, GitHub &amp; Live Prototype URLs, multiple screenshots, and demo videos.
                   </p>
                 </div>
                 <button
@@ -1067,97 +1064,101 @@ export function AdminPortal() {
                   const pVideos = getProjectVideos(proj);
 
                   return (
-                  <div
-                    key={proj.id}
-                    className="p-4 rounded-2xl bg-[#0F172A] border border-slate-800 flex items-center justify-between gap-4"
-                  >
-                    <div className="flex flex-col gap-1 text-slate-500">
-                      <button
-                        disabled={index === 0}
-                        onClick={() => {
-                          const reordered = moveItem(content.projects, index, 'up');
-                          updateContent({ projects: reordered });
-                        }}
-                        className="p-1 rounded hover:text-white disabled:opacity-20 cursor-pointer"
-                      >
-                        <MdArrowUpward size={14} />
-                      </button>
-                      <button
-                        disabled={index === content.projects.length - 1}
-                        onClick={() => {
-                          const reordered = moveItem(content.projects, index, 'down');
-                          updateContent({ projects: reordered });
-                        }}
-                        className="p-1 rounded hover:text-white disabled:opacity-20 cursor-pointer"
-                      >
-                        <MdArrowDownward size={14} />
-                      </button>
-                    </div>
+                    <div
+                      key={proj.id}
+                      className="p-4 rounded-2xl bg-[#0F172A] border border-slate-800 flex items-center justify-between gap-4"
+                    >
+                      <div className="flex flex-col gap-1 text-slate-500">
+                        <button
+                          disabled={index === 0}
+                          onClick={() => {
+                            const reordered = moveItem(content.projects, index, 'up');
+                            updateContent({ projects: reordered });
+                          }}
+                          className="p-1 rounded hover:text-white disabled:opacity-20 cursor-pointer"
+                        >
+                          <MdArrowUpward size={14} />
+                        </button>
+                        <button
+                          disabled={index === content.projects.length - 1}
+                          onClick={() => {
+                            const reordered = moveItem(content.projects, index, 'down');
+                            updateContent({ projects: reordered });
+                          }}
+                          className="p-1 rounded hover:text-white disabled:opacity-20 cursor-pointer"
+                        >
+                          <MdArrowDownward size={14} />
+                        </button>
+                      </div>
 
-                    {/* Thumbnail */}
-                    <div className="w-16 h-12 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center overflow-hidden flex-shrink-0">
-                      {pImages[0] ? (
-                        <MediaImage asset={pImages[0]} alt={proj.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <MdCode size={18} className="text-slate-500" />
-                      )}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-sm text-white truncate">{proj.title}</h4>
-                      <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">{proj.description}</p>
-                      <div className="flex flex-wrap items-center gap-2 mt-1">
-                        {proj.githubUrl && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-200 border border-slate-700">
-                            GitHub ✓
-                          </span>
-                        )}
-                        {proj.liveUrl && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                            Live Demo ✓
-                          </span>
-                        )}
-                        {pImages.length > 0 && (
-                          <span className="text-[10px] text-sky-400">
-                            {pImages.length} image{pImages.length > 1 ? 's' : ''}
-                          </span>
-                        )}
-                        {pVideos.length > 0 && (
-                          <span className="text-[10px] text-violet-400">
-                            {pVideos.length} video{pVideos.length > 1 ? 's' : ''}
-                          </span>
+                      {/* Thumbnail */}
+                      <div className="w-16 h-12 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center overflow-hidden flex-shrink-0">
+                        {pImages[0] ? (
+                          <MediaImage asset={pImages[0]} alt={proj.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <MdCode size={18} className="text-slate-500" />
                         )}
                       </div>
-                    </div>
 
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <button
-                        onClick={() => {
-                          setEditingProj(proj);
-                          setProjModalOpen(true);
-                        }}
-                        className="p-2 rounded-xl text-slate-400 hover:text-sky-400 hover:bg-slate-800 cursor-pointer"
-                        title="Edit Project"
-                      >
-                        <MdEdit size={16} />
-                      </button>
-                      <button
-                        onClick={async () => {
-                          if (confirm(`Delete project "${proj.title}" and its uploaded media?`)) {
-                            await mediaService.deleteProjectMedia(proj);
-                            updateContent({
-                              projects: content.projects.filter((p) => p.id !== proj.id),
-                            });
-                            triggerSaveNotification();
-                          }
-                        }}
-                        className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800 cursor-pointer"
-                        title="Delete Project"
-                      >
-                        <MdDelete size={16} />
-                      </button>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-semibold text-sm text-white truncate">{proj.title}</h4>
+                        <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">{proj.description}</p>
+                        <div className="flex flex-wrap items-center gap-2 mt-1">
+                          {proj.githubUrl && (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-200 border border-slate-700">
+                              GitHub ✓
+                            </span>
+                          )}
+                          {proj.liveUrl ? (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                              Live Prototype ✓
+                            </span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800/60 text-slate-400 border border-dashed border-slate-600">
+                              No Live URL
+                            </span>
+                          )}
+                          {pImages.length > 0 && (
+                            <span className="text-[10px] text-sky-400">
+                              {pImages.length} image{pImages.length > 1 ? 's' : ''}
+                            </span>
+                          )}
+                          {pVideos.length > 0 && (
+                            <span className="text-[10px] text-violet-400">
+                              {pVideos.length} video{pVideos.length > 1 ? 's' : ''}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <button
+                          onClick={() => {
+                            setEditingProj(proj);
+                            setProjModalOpen(true);
+                          }}
+                          className="p-2 rounded-xl text-slate-400 hover:text-sky-400 hover:bg-slate-800 cursor-pointer"
+                          title="Edit Project"
+                        >
+                          <MdEdit size={16} />
+                        </button>
+                        <button
+                          onClick={async () => {
+                            if (confirm(`Delete project "${proj.title}" and its uploaded media?`)) {
+                              await mediaService.deleteProjectMedia(proj);
+                              updateContent({
+                                projects: content.projects.filter((p) => p.id !== proj.id),
+                              });
+                              triggerSaveNotification();
+                            }
+                          }}
+                          className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800 cursor-pointer"
+                          title="Delete Project"
+                        >
+                          <MdDelete size={16} />
+                        </button>
+                      </div>
                     </div>
-                  </div>
                   );
                 })}
               </div>
@@ -1369,11 +1370,10 @@ export function AdminPortal() {
                       <button
                         key={preset.label}
                         onClick={() => setTextSpacing({ letterSpacing: preset.value })}
-                        className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                          active
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${active
                             ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold shadow-md shadow-emerald-500/20'
                             : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
-                        }`}
+                          }`}
                       >
                         {preset.label} ({preset.value})
                       </button>
@@ -1404,11 +1404,10 @@ export function AdminPortal() {
                       <button
                         key={preset.label}
                         onClick={() => setTextSpacing({ lineHeight: preset.value })}
-                        className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                          active
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${active
                             ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold shadow-md shadow-sky-500/20'
                             : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
-                        }`}
+                          }`}
                       >
                         {preset.label}
                       </button>
@@ -1429,11 +1428,10 @@ export function AdminPortal() {
                       if (mode !== 'light') toggleTheme();
                       triggerSaveNotification();
                     }}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                      mode === 'light'
+                    className={`p-4 rounded-xl border cursor-pointer transition-all ${mode === 'light'
                         ? 'border-emerald-400 bg-emerald-500/10'
                         : 'border-slate-800 bg-slate-800/50'
-                    }`}
+                      }`}
                   >
                     <h5 className="font-bold text-xs text-white">🏔️ Mountains & Forest (Light Mode)</h5>
                     <p className="text-xs text-slate-400 mt-1">Lush green mist panorama with ultra-clean cards.</p>
@@ -1444,11 +1442,10 @@ export function AdminPortal() {
                       if (mode !== 'dark') toggleTheme();
                       triggerSaveNotification();
                     }}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                      mode === 'dark'
+                    className={`p-4 rounded-xl border cursor-pointer transition-all ${mode === 'dark'
                         ? 'border-sky-400 bg-sky-500/10'
                         : 'border-slate-800 bg-slate-800/50'
-                    }`}
+                      }`}
                   >
                     <h5 className="font-bold text-xs text-white">🌌 Tranquil Space View (Dark Mode)</h5>
                     <p className="text-xs text-slate-400 mt-1">Deep dark starfield cosmos with high-contrast text.</p>

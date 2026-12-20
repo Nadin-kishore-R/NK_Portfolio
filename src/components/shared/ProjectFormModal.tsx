@@ -282,7 +282,7 @@ export function ProjectFormModal({
               {isNew ? 'Add New Project' : 'Edit Project'}
             </h4>
             <p className="text-xs text-slate-400 mt-0.5">
-              Configure independent GitHub &amp; Live Demo URLs, multiple screenshots, and demo videos.
+              Configure independent GitHub &amp; Live Prototype URLs, multiple screenshots, and demo videos.
             </p>
           </div>
           <button
@@ -349,7 +349,7 @@ export function ProjectFormModal({
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
-                <MdLink size={15} /> Live Project URL
+                <MdLink size={15} /> Live Prototype URL
               </label>
               <input
                 type="url"
@@ -358,7 +358,7 @@ export function ProjectFormModal({
                 placeholder="https://your-project.web.app"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
               />
-              <p className="text-[11px] text-slate-400 mt-1">Optional · Displays &quot;Live Demo&quot; button</p>
+              <p className="text-[11px] text-slate-400 mt-1">Optional · Displays &quot;Live Prototype&quot; button</p>
             </div>
           </div>
 
